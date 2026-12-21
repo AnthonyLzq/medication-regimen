@@ -9,6 +9,7 @@ interface Props {
 }
 
 let renderSeq = 0;
+let renderChain: Promise<void> = Promise.resolve();
 
 export default function GanttPreview({ code, startDate, t }: Props) {
   const [svg, setSvg] = useState('');
@@ -22,20 +23,25 @@ export default function GanttPreview({ code, startDate, t }: Props) {
   useEffect(() => {
     let cancelled = false;
     const id = `gantt-${++renderSeq}`;
-    const timer = window.setTimeout(async () => {
-      try {
-        const mermaid = (await import('mermaid')).default;
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
-        const result = await mermaid.render(id, code);
+    const timer = window.setTimeout(() => {
+      // Serialize renders: mermaid keeps global state, concurrent renders can
+      // corrupt each other's SVG (missing labels, half-drawn tasks).
+      renderChain = renderChain.then(async () => {
         if (cancelled) return;
-        latestSvg.current = result.svg;
-        setSvg(result.svg);
-        setError(null);
-      } catch (err) {
-        document.getElementById(`d${id}`)?.remove();
-        if (cancelled) return;
-        setError(err instanceof Error ? err.message : String(err));
-      }
+        try {
+          const mermaid = (await import('mermaid')).default;
+          mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+          const result = await mermaid.render(id, code);
+          if (cancelled) return;
+          latestSvg.current = result.svg;
+          setSvg(result.svg);
+          setError(null);
+        } catch (err) {
+          document.getElementById(`d${id}`)?.remove();
+          if (cancelled) return;
+          setError(err instanceof Error ? err.message : String(err));
+        }
+      });
     }, 250);
     return () => {
       cancelled = true;
