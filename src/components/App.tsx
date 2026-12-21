@@ -9,7 +9,8 @@ import {
   pathForLocale,
   type Locale,
 } from '../lib/i18n';
-import { SAMPLE_DRAFTS, toMedicationRows, type RowDraft } from '../lib/rows';
+import { sampleDrafts, toMedicationRows, type RowDraft } from '../lib/rows';
+import { loadEditorState, saveEditorState, type EditorState } from '../lib/storage';
 import GanttPreview from './GanttPreview';
 import MedicationTable from './MedicationTable';
 
@@ -20,15 +21,33 @@ function todayIso(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
+function readInitialState(locale: Locale): EditorState {
+  try {
+    const stored = loadEditorState(window.localStorage, todayIso());
+    if (stored) return stored;
+  } catch {
+    // Storage unavailable (private mode, quota): keep the editor usable.
+  }
+  return { rows: sampleDrafts(locale), startDate: todayIso() };
+}
+
 interface Props {
   locale: Locale;
 }
 
 export default function App({ locale: initialLocale }: Props) {
-  const [rows, setRows] = useState<RowDraft[]>(SAMPLE_DRAFTS);
-  const [startDate, setStartDate] = useState(todayIso);
+  const [editor, setEditor] = useState<EditorState>(() => readInitialState(initialLocale));
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const t = MESSAGES[locale];
+  const { rows, startDate } = editor;
+
+  useEffect(() => {
+    try {
+      saveEditorState(window.localStorage, editor);
+    } catch {
+      // Storage unavailable: edits stay in memory only.
+    }
+  }, [editor]);
 
   useEffect(() => {
     const onPopState = () => setLocale(localeFromPath(window.location.pathname));
@@ -46,6 +65,11 @@ export default function App({ locale: initialLocale }: Props) {
     document.documentElement.lang = locale;
     document.title = `${t.app.title} · Gantt`;
   }, [locale, t]);
+
+  const setRows = (next: RowDraft[]) =>
+    setEditor((current) => ({ ...current, rows: next }));
+  const setStartDate = (value: string) =>
+    setEditor((current) => ({ ...current, startDate: value }));
 
   const code = useMemo(
     () => buildGanttCode(toMedicationRows(rows), startDate, locale),

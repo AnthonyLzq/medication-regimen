@@ -1,8 +1,8 @@
 # Medication Regimen · Gantt
 
 Live editor for medical regimens (prescriptions, schedules and doses) that renders a
-Mermaid gantt chart in real time. Nothing is persisted: every keystroke lives in the page
-only.
+Mermaid gantt chart in real time. The editor state is persisted only in the browser's
+localStorage - nothing leaves the device.
 
 ## Stack
 
@@ -31,6 +31,9 @@ only.
    (debounced) change.
 4. "Descargar PNG (Full HD)" rasterizes the SVG through a canvas at ≥1920 px wide;
    "Copiar código" gives you the raw Mermaid.
+5. `src/lib/storage.ts` persists `{ rows, startDate }` in localStorage (validated on
+   load, malformed rows dropped); "Limpiar tabla" clears it after confirmation. The
+   sample rows seeded on a first visit follow the active locale.
 
 ## Layout
 

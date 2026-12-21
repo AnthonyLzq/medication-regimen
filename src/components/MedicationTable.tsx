@@ -96,9 +96,25 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
           </tbody>
         </table>
       </div>
-      <button type="button" className="add-button" onClick={() => onChange([...rows, createDraft()])}>
-        {t.table.add}
-      </button>
+      <div className="table-actions">
+        <button
+          type="button"
+          className="add-button"
+          onClick={() => onChange([...rows, createDraft()])}
+        >
+          {t.table.add}
+        </button>
+        <button
+          type="button"
+          className="clear-button"
+          disabled={rows.length === 0}
+          onClick={() => {
+            if (rows.length === 0 || window.confirm(t.table.confirmClear)) onChange([]);
+          }}
+        >
+          {t.table.clear}
+        </button>
+      </div>
       <p className="table-hint">{t.table.rowHint}</p>
 
       <details className="help">

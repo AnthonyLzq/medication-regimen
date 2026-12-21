@@ -53,6 +53,8 @@ export interface Messages {
     invalidHours: string;
     remove: (name: string) => string;
     add: string;
+    clear: string;
+    confirmClear: string;
     rowHint: string;
     helpTitle: string;
     helpHours: string;
@@ -81,7 +83,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     app: {
       title: 'Regímenes médicos',
       subtitle:
-        'Tabla de recetas → gantt Mermaid en vivo. Nada se guarda: todo vive en esta página.',
+        'Tabla de recetas → gantt Mermaid en vivo. Se guarda solo en este navegador.',
       seoDescription:
         'Editor en vivo de regímenes médicos: cargá recetas, horarios y dosis en una tabla y descargá el gantt en PNG Full HD o copiá el código Mermaid.',
       startDate: 'Inicio del tratamiento',
@@ -99,6 +101,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       invalidHours: 'Usá horas 0–23 o una frecuencia (4x, cada 6 horas)',
       remove: (name) => `Quitar ${name}`,
       add: '+ Agregar medicamento',
+      clear: 'Limpiar tabla',
+      confirmClear: '¿Borrar todos los medicamentos de la tabla?',
       rowHint:
         'Una fila por medicamento. Si la dosis cambia durante el día, usá una fila por dosis (por ejemplo: Prednisona 2 tab a las 8 y 1 tab a las 16).',
       helpTitle: '¿Cómo cargo las horas?',
@@ -137,7 +141,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     app: {
       title: 'Medication regimens',
       subtitle:
-        'Prescription table → live Mermaid gantt. Nothing is saved: it all lives on this page.',
+        'Prescription table → live Mermaid gantt. Saved only in this browser.',
       seoDescription:
         'Live medication regimen editor: enter prescriptions, schedules and doses in a table and download the gantt as Full HD PNG or copy the Mermaid code.',
       startDate: 'Treatment start',
@@ -155,6 +159,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       invalidHours: 'Use hours 0–23 or a frequency (4x, every 6 hours)',
       remove: (name) => `Remove ${name}`,
       add: '+ Add medication',
+      clear: 'Clear table',
+      confirmClear: 'Delete all medications from the table?',
       rowHint:
         'One row per medication. If the dose changes during the day, use one row per dose (e.g. Prednisone 2 tab at 8 and 1 tab at 16).',
       helpTitle: 'How do I enter the hours?',
@@ -193,7 +199,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     app: {
       title: 'Regimes médicos',
       subtitle:
-        'Tabela de receitas → gantt Mermaid ao vivo. Nada é salvo: tudo vive nesta página.',
+        'Tabela de receitas → gantt Mermaid ao vivo. Salvo apenas neste navegador.',
       seoDescription:
         'Editor ao vivo de regimes médicos: preencha receitas, horários e doses em uma tabela e baixe o gantt em PNG Full HD ou copie o código Mermaid.',
       startDate: 'Início do tratamento',
@@ -211,6 +217,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       invalidHours: 'Use horas 0–23 ou uma frequência (4x, a cada 6 horas)',
       remove: (name) => `Remover ${name}`,
       add: '+ Adicionar medicamento',
+      clear: 'Limpar tabela',
+      confirmClear: 'Apagar todos os medicamentos da tabela?',
       rowHint:
         'Uma linha por medicamento. Se a dose muda durante o dia, use uma linha por dose (por exemplo: Prednisona 2 comp às 8 e 1 comp às 16).',
       helpTitle: 'Como preencho as horas?',

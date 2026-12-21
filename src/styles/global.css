@@ -193,8 +193,14 @@ body {
   color: var(--danger);
 }
 
-.add-button {
+.table-actions {
+  display: flex;
+  gap: 8px;
   margin-top: 10px;
+}
+
+.add-button {
+  flex: 1;
   border: 1px dashed var(--border);
   border-radius: 8px;
   background: transparent;
@@ -202,7 +208,28 @@ body {
   font-weight: 600;
   padding: 8px 12px;
   cursor: pointer;
-  width: 100%;
+}
+
+.clear-button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clear-button:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: #fdecea;
+}
+
+.clear-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .add-button:hover {
