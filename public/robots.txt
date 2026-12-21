@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://medication-regimen.vercel.app/sitemap-index.xml
+Sitemap: https://mr.anthonylzq.dev/sitemap-index.xml

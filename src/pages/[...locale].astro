@@ -15,7 +15,7 @@ const requested = Astro.params.locale;
 const locale: Locale = requested === 'es' || requested === 'pt' ? requested : 'en';
 const t = MESSAGES[locale];
 
-const site = Astro.site ?? new URL('https://medication-regimen.vercel.app');
+const site = Astro.site ?? new URL('https://mr.anthonylzq.dev');
 const canonical = new URL(pathForLocale(locale), site).toString();
 const alternates = (['es', 'en', 'pt'] as Locale[]).map((option) => ({
   hreflang: option,
