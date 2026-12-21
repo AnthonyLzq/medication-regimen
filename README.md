@@ -37,7 +37,12 @@ only.
 ```
 src/
   components/    App, MedicationTable, GanttPreview
-  lib/           gantt code generator (+ tests), row drafts, PNG export
-  pages/         index.astro
+  lib/           gantt code generator (+ tests), i18n dictionaries, row drafts, PNG export
+  pages/         [...locale].astro (routes: / English, /es, /pt)
   styles/        global.css
+public/          favicon.svg, og.png, robots.txt
 ```
+
+Deployed on Vercel (static Astro build). `site` in `astro.config.mjs` feeds the
+canonical URLs, hreflang alternates and the sitemap; update it (and
+`public/robots.txt`) when the final domain changes.
