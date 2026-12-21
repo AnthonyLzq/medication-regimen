@@ -203,6 +203,18 @@ describe('buildGanttCode', () => {
     expect((morning.match(/:/g) ?? []).length).toBe(2);
   });
 
+  it('sorts tasks by hour inside a section regardless of row order', () => {
+    const code = buildGanttCode(
+      [
+        row({ id: 'a', name: 'Ipratropio', hours: [18, 22] }),
+        row({ id: 'b', name: 'Seretide', hours: [19, 20] }),
+      ],
+      '2026-12-19',
+    );
+    const night = sectionLines(code, 'Noche');
+    expect(night.map((line) => line.slice(0, 2))).toEqual(['18', '19', '20', '22']);
+  });
+
   it('renders just the header for an empty regimen', () => {
     const code = buildGanttCode([], '2026-12-19');
     expect(code).not.toContain('section');

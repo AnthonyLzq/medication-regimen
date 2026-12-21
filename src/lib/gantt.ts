@@ -161,13 +161,14 @@ export function buildGanttCode(
 
   const usedIds = new Map<string, number>();
 
-  const tasksBySection = new Map<SectionKey, string[]>();
+  const tasksBySection = new Map<SectionKey, { hour: number; startDay: number; line: string }[]>();
   for (const row of rows) {
     const name = sanitizeLabel(row.name);
     const dose = sanitizeLabel(row.dose);
     const label = [name, dose].filter(Boolean).join(' ');
     const duration = row.durationDays ?? fallbackDuration;
-    const anchor = `${addDays(startDate, row.startDay ?? 0)} 06:00`;
+    const startDay = row.startDay ?? 0;
+    const anchor = `${addDays(startDate, startDay)} 06:00`;
     for (const hour of [...new Set(row.hours)].sort((a, b) => a - b)) {
       const hh = String(hour).padStart(2, '0');
       const baseId = `${idPrefix(row.name)}${hh}`;
@@ -177,7 +178,7 @@ export function buildGanttCode(
       const line = `    ${hh}h ${label} - ${formatDurationLabel(row.durationDays, locale)} :${taskId}, ${anchor}, ${duration}d`;
       const section = sectionForHour(hour);
       const tasks = tasksBySection.get(section.key) ?? [];
-      tasks.push(line);
+      tasks.push({ hour, startDay, line });
       tasksBySection.set(section.key, tasks);
     }
   }
@@ -195,7 +196,11 @@ export function buildGanttCode(
     const tasks = tasksBySection.get(section.key);
     if (!tasks?.length) continue;
     lines.push(`  section ${messages.sections[section.key]}`);
-    lines.push(...tasks);
+    lines.push(
+      ...tasks
+        .sort((a, b) => a.hour - b.hour || a.startDay - b.startDay)
+        .map((task) => task.line),
+    );
   }
 
   return lines.join('\n');
