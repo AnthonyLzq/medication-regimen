@@ -51,12 +51,13 @@ body {
 
 .app-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 
 .app-title img {
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .subtitle {
