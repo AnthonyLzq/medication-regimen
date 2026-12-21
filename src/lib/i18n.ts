@@ -15,7 +15,7 @@ export const LOCALE_FLAGS: Record<Locale, string> = {
 };
 
 export function pathForLocale(locale: Locale): string {
-  return locale === 'en' ? '/' : `/${locale}`;
+  return locale === 'en' ? '/' : `/${locale}/`;
 }
 
 export function localeFromPath(pathname: string): Locale {
@@ -37,6 +37,7 @@ export interface Messages {
   app: {
     title: string;
     subtitle: string;
+    seoDescription: string;
     startDate: string;
     language: string;
   };
@@ -81,6 +82,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: 'Regímenes médicos',
       subtitle:
         'Tabla de recetas → gantt Mermaid en vivo. Nada se guarda: todo vive en esta página.',
+      seoDescription:
+        'Editor en vivo de regímenes médicos: cargá recetas, horarios y dosis en una tabla y descargá el gantt en PNG Full HD o copiá el código Mermaid.',
       startDate: 'Inicio del tratamiento',
       language: 'Idioma',
     },
@@ -135,6 +138,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: 'Medication regimens',
       subtitle:
         'Prescription table → live Mermaid gantt. Nothing is saved: it all lives on this page.',
+      seoDescription:
+        'Live medication regimen editor: enter prescriptions, schedules and doses in a table and download the gantt as Full HD PNG or copy the Mermaid code.',
       startDate: 'Treatment start',
       language: 'Language',
     },
@@ -189,6 +194,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: 'Regimes médicos',
       subtitle:
         'Tabela de receitas → gantt Mermaid ao vivo. Nada é salvo: tudo vive nesta página.',
+      seoDescription:
+        'Editor ao vivo de regimes médicos: preencha receitas, horários e doses em uma tabela e baixe o gantt em PNG Full HD ou copie o código Mermaid.',
       startDate: 'Início do tratamento',
       language: 'Idioma',
     },

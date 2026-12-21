@@ -8,10 +8,10 @@ describe('locale routing', () => {
   });
 
   it('sub-routes the other languages', () => {
-    expect(pathForLocale('es')).toBe('/es');
-    expect(pathForLocale('pt')).toBe('/pt');
-    expect(localeFromPath('/es')).toBe('es');
-    expect(localeFromPath('/pt/')).toBe('pt');
+    expect(pathForLocale('es')).toBe('/es/');
+    expect(pathForLocale('pt')).toBe('/pt/');
+    expect(localeFromPath('/es/')).toBe('es');
+    expect(localeFromPath('/pt')).toBe('pt');
   });
 
   it('falls back to English for unknown segments', () => {

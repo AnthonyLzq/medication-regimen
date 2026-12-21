@@ -24,6 +24,7 @@
   "homepage": "https://github.com/AnthonyLzq/medication-regimen#readme",
   "dependencies": {
     "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2",
     "mermaid": "^13.0.0",
     "react": "^19.3.1",
