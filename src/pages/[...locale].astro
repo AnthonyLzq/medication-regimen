@@ -1,0 +1,29 @@
+---
+import App from '../components/App';
+import { MESSAGES, type Locale } from '../lib/i18n';
+import '../styles/global.css';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: undefined } },
+    { params: { locale: 'es' } },
+    { params: { locale: 'pt' } },
+  ];
+}
+
+const requested = Astro.params.locale;
+const locale: Locale = requested === 'es' || requested === 'pt' ? requested : 'en';
+const t = MESSAGES[locale];
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t.app.subtitle} />
+    <title>{t.app.title} · Gantt</title>
+  </head>
+  <body>
+    <App client:only="react" locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,43 @@
+# Medication Regimen · Gantt
+
+Live editor for medical regimens (prescriptions, schedules and doses) that renders a
+Mermaid gantt chart in real time. Nothing is persisted: every keystroke lives in the page
+only.
+
+## Stack
+
+- [Astro](https://astro.build) (minimal) with the React integration
+- [React](https://react.dev) for the interactive editor
+- [Mermaid](https://mermaid.js.org) for the gantt rendering
+- [Vitest](https://vitest.dev) for the generator unit tests
+
+## Commands
+
+| Command         | Action                          |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Start the dev server            |
+| `npm run build` | Build for production to `dist/` |
+| `npm test`      | Run the unit tests              |
+| `npm run check` | Type-check Astro + TSX          |
+
+## How it works
+
+1. Each table row is one medication: name, dose, hours of the day (`6,12,18,0`) or a
+   frequency (`4x`, `cada 6 horas`), and duration in days (empty = "duración no
+   indicada", drawn with the longest known duration as fallback).
+2. `src/lib/gantt.ts` turns the rows into Mermaid gantt code, grouping each dose hour
+   into its time-of-day section (Mañana 6–12, Tarde 12–18, Noche 18–24, Madrugada 0–6).
+3. `src/components/GanttPreview.tsx` renders the diagram with `mermaid.render()` on every
+   (debounced) change.
+4. "Descargar PNG (Full HD)" rasterizes the SVG through a canvas at ≥1920 px wide;
+   "Copiar código" gives you the raw Mermaid.
+
+## Layout
+
+```
+src/
+  components/    App, MedicationTable, GanttPreview
+  lib/           gantt code generator (+ tests), row drafts, PNG export
+  pages/         index.astro
+  styles/        global.css
+```
