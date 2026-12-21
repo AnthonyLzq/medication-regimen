@@ -25,6 +25,7 @@ const rows: RowDraft[] = [
     hoursText: '6,12',
     durationText: '14',
     startDayText: '',
+    allowNight: true,
   },
 ];
 
@@ -78,7 +79,9 @@ describe('regimen collection storage', () => {
     });
     const result = loadCollection(storage, '2026-01-01', 'Régimen 1');
     expect(result?.regimens).toHaveLength(1);
-    expect(result?.regimens[0].rows).toEqual([{ ...legacyRow, startDayText: '' }]);
+    expect(result?.regimens[0].rows).toEqual([
+      { ...legacyRow, startDayText: '', allowNight: true },
+    ]);
   });
 
   it('repairs a missing active id', () => {

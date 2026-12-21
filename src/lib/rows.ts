@@ -8,6 +8,7 @@ export interface RowDraft {
   hoursText: string;
   durationText: string;
   startDayText: string;
+  allowNight: boolean;
 }
 
 let counter = 0;
@@ -21,6 +22,7 @@ export function createDraft(over: Partial<RowDraft> = {}): RowDraft {
     hoursText: '',
     durationText: '',
     startDayText: '',
+    allowNight: true,
     ...over,
   };
 }
@@ -37,7 +39,7 @@ export function toMedicationRows(drafts: RowDraft[]): MedicationRow[] {
       id: draft.id,
       name: draft.name.trim(),
       dose: draft.dose.trim(),
-      hours: parseSchedule(draft.hoursText),
+      hours: parseSchedule(draft.hoursText).filter((hour) => draft.allowNight || hour >= 6),
       durationDays:
         draft.durationText.trim() !== '' && Number.isFinite(duration) && duration > 0
           ? duration

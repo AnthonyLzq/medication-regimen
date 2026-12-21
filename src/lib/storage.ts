@@ -41,7 +41,8 @@ function isRowDraft(value: unknown): value is RowDraft {
     typeof row.dose === 'string' &&
     typeof row.hoursText === 'string' &&
     typeof row.durationText === 'string' &&
-    (row.startDayText === undefined || typeof row.startDayText === 'string')
+    (row.startDayText === undefined || typeof row.startDayText === 'string') &&
+    (row.allowNight === undefined || typeof row.allowNight === 'boolean')
   );
 }
 
@@ -51,7 +52,11 @@ function normalizeRows(value: unknown): RowDraft[] | null {
   return value
     .filter(isRowDraft)
     .map((row, index) => {
-      const normalized: RowDraft = { ...row, startDayText: row.startDayText ?? '' };
+      const normalized: RowDraft = {
+        ...row,
+        startDayText: row.startDayText ?? '',
+        allowNight: row.allowNight ?? true,
+      };
       if (seen.has(normalized.id)) {
         normalized.id = `${normalized.id}-dup-${index}`;
       }

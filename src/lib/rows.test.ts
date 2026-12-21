@@ -16,6 +16,18 @@ describe('createDraft', () => {
   });
 });
 
+describe('toMedicationRows madrugada', () => {
+  it('keeps overnight hours when allowed', () => {
+    const draft = createDraft({ name: 'Ipratropio', hoursText: '0,6,14' });
+    expect(toMedicationRows([draft])[0].hours).toEqual([0, 6, 14]);
+  });
+
+  it('drops 00-05h hours when not allowed', () => {
+    const draft = createDraft({ name: 'Ipratropio', hoursText: '0,6,14,2', allowNight: false });
+    expect(toMedicationRows([draft])[0].hours).toEqual([6, 14]);
+  });
+});
+
 describe('toMedicationRows start day', () => {
   it('counts days from 1: day 8 starts after a 7 day phase', () => {
     expect(toMedicationRows([row('8')])[0].startDay).toBe(7);

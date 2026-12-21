@@ -47,6 +47,8 @@ export interface Messages {
     hours: string;
     days: string;
     startDay: string;
+    madrugada: string;
+    madrugadaHint: string;
     actions: string;
     medPlaceholder: string;
     dosePlaceholder: string;
@@ -113,6 +115,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       hours: 'Horas',
       days: 'Días',
       startDay: 'Desde día',
+      madrugada: 'Madrugada',
+      madrugadaHint: 'Incluir dosis de madrugada (00–06h)',
       actions: 'Acciones',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',
@@ -189,6 +193,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       hours: 'Hours',
       days: 'Days',
       startDay: 'From day',
+      madrugada: 'Overnight',
+      madrugadaHint: 'Include overnight doses (00–06h)',
       actions: 'Actions',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',
@@ -265,6 +271,8 @@ export const MESSAGES: Record<Locale, Messages> = {
       hours: 'Horas',
       days: 'Dias',
       startDay: 'A partir do dia',
+      madrugada: 'Madrugada',
+      madrugadaHint: 'Incluir doses de madrugada (00–06h)',
       actions: 'Ações',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',

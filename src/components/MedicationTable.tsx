@@ -30,6 +30,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
               <th>{t.table.hours}</th>
               <th>{t.table.days}</th>
               <th>{t.table.startDay}</th>
+              <th title={t.table.madrugadaHint}>{t.table.madrugada}</th>
               <th aria-label={t.table.actions} />
             </tr>
           </thead>
@@ -67,7 +68,9 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     <span className="field-error">{t.table.invalidHours}</span>
                   )}
                   {(() => {
-                    const derived = expandFrequency(row.hoursText);
+                    const derived = expandFrequency(row.hoursText)?.filter(
+                      (hour) => row.allowNight || hour >= 6,
+                    );
                     if (!derived) return null;
                     const text = formatHours(derived);
                     return (
@@ -95,6 +98,15 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     placeholder="1"
                     aria-label={t.table.startDay}
                     onChange={(event) => update(row.id, { startDayText: event.target.value })}
+                  />
+                </td>
+                <td className="night-cell">
+                  <input
+                    type="checkbox"
+                    checked={row.allowNight}
+                    aria-label={t.table.madrugada}
+                    title={t.table.madrugadaHint}
+                    onChange={(event) => update(row.id, { allowNight: event.target.checked })}
                   />
                 </td>
                 <td>
