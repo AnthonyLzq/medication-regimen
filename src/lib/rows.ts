@@ -15,7 +15,7 @@ let counter = 0;
 export function createDraft(over: Partial<RowDraft> = {}): RowDraft {
   counter += 1;
   return {
-    id: `row-${counter}`,
+    id: `row-${Date.now().toString(36)}-${counter}-${Math.random().toString(36).slice(2, 6)}`,
     name: '',
     dose: '',
     hoursText: '',

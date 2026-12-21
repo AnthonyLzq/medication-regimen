@@ -5,6 +5,17 @@ function row(startDayText: string) {
   return createDraft({ name: 'Saxenda', dose: '0.6', hoursText: '14', startDayText });
 }
 
+describe('createDraft', () => {
+  it('generates unique ids across many drafts', () => {
+    const ids = Array.from({ length: 500 }, () => createDraft().id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('does not use a session-resetting sequential id', () => {
+    expect(createDraft().id).not.toMatch(/^row-\d+$/);
+  });
+});
+
 describe('toMedicationRows start day', () => {
   it('counts days from 1: day 8 starts after a 7 day phase', () => {
     expect(toMedicationRows([row('8')])[0].startDay).toBe(7);

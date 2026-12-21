@@ -87,4 +87,21 @@ describe('regimen collection storage', () => {
     });
     expect(loadCollection(storage, '2026-01-01', 'Régimen 1')?.activeId).toBe('reg-1');
   });
+
+  it('dedupes duplicate row ids on load', () => {
+    const dup = { id: 'row-1', name: 'A', dose: '', hoursText: '6', durationText: '2', startDayText: '' };
+    const storage = fakeStorage({
+      [REGIMENS_KEY]: JSON.stringify({
+        activeId: 'reg-1',
+        regimens: [
+          { id: 'reg-1', name: 'X', updatedAt: 1, rows: [dup, { ...dup, name: 'B' }], startDate: '2026-12-21' },
+        ],
+      }),
+    });
+    const rows = loadCollection(storage, '2026-01-01', 'Régimen 1')?.regimens[0].rows ?? [];
+    expect(rows).toHaveLength(2);
+    expect(new Set(rows.map((row) => row.id)).size).toBe(2);
+    expect(rows[0].id).toBe('row-1');
+    expect(rows[1].name).toBe('B');
+  });
 });

@@ -47,9 +47,17 @@ function isRowDraft(value: unknown): value is RowDraft {
 
 function normalizeRows(value: unknown): RowDraft[] | null {
   if (!Array.isArray(value)) return null;
+  const seen = new Set<string>();
   return value
     .filter(isRowDraft)
-    .map((row) => ({ ...row, startDayText: row.startDayText ?? '' }));
+    .map((row, index) => {
+      const normalized: RowDraft = { ...row, startDayText: row.startDayText ?? '' };
+      if (seen.has(normalized.id)) {
+        normalized.id = `${normalized.id}-dup-${index}`;
+      }
+      seen.add(normalized.id);
+      return normalized;
+    });
 }
 
 function normalizeRegimen(value: unknown, fallbackStartDate: string): SavedRegimen | null {
