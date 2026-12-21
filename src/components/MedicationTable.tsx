@@ -69,7 +69,12 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                   {(() => {
                     const derived = expandFrequency(row.hoursText);
                     if (!derived) return null;
-                    return <span className="field-derived">→ {formatHours(derived)}</span>;
+                    const text = formatHours(derived);
+                    return (
+                      <span className="field-derived" title={text}>
+                        → {text}
+                      </span>
+                    );
                   })()}
                 </td>
                 <td>
