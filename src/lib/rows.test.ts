@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { createDraft, toMedicationRows } from './rows';
+
+function row(startDayText: string) {
+  return createDraft({ name: 'Saxenda', dose: '0.6', hoursText: '14', startDayText });
+}
+
+describe('toMedicationRows start day', () => {
+  it('counts days from 1: day 8 starts after a 7 day phase', () => {
+    expect(toMedicationRows([row('8')])[0].startDay).toBe(7);
+  });
+
+  it('treats empty, 1 and 0 as the treatment start', () => {
+    expect(toMedicationRows([row('')])[0].startDay).toBe(0);
+    expect(toMedicationRows([row('1')])[0].startDay).toBe(0);
+    expect(toMedicationRows([row('0')])[0].startDay).toBe(0);
+  });
+
+  it('ignores invalid values', () => {
+    expect(toMedicationRows([row('abc')])[0].startDay).toBe(0);
+    expect(toMedicationRows([row('-3')])[0].startDay).toBe(0);
+  });
+});

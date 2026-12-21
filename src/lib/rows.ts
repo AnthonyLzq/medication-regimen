@@ -43,8 +43,8 @@ export function toMedicationRows(drafts: RowDraft[]): MedicationRow[] {
           ? duration
           : null,
       startDay:
-        draft.startDayText.trim() !== '' && Number.isFinite(startDay) && startDay > 0
-          ? Math.floor(startDay)
+        draft.startDayText.trim() !== '' && Number.isFinite(startDay) && startDay > 1
+          ? Math.floor(startDay) - 1
           : 0,
     };
   });

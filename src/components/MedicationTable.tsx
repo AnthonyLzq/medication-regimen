@@ -87,7 +87,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     type="number"
                     min={0}
                     value={row.startDayText}
-                    placeholder="0"
+                    placeholder="1"
                     aria-label={t.table.startDay}
                     onChange={(event) => update(row.id, { startDayText: event.target.value })}
                   />
