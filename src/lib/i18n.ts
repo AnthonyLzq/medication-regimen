@@ -46,6 +46,7 @@ export interface Messages {
     dose: string;
     hours: string;
     days: string;
+    startDay: string;
     actions: string;
     medPlaceholder: string;
     dosePlaceholder: string;
@@ -94,6 +95,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       dose: 'Dosis',
       hours: 'Horas',
       days: 'Días',
+      startDay: 'Desde día',
       actions: 'Acciones',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',
@@ -104,7 +106,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       clear: 'Limpiar tabla',
       confirmClear: '¿Borrar todos los medicamentos de la tabla?',
       rowHint:
-        'Una fila por medicamento. Si la dosis cambia durante el día, usá una fila por dosis (por ejemplo: Prednisona 2 tab a las 8 y 1 tab a las 16).',
+        'Una fila por medicamento. Si la dosis cambia durante el día, usá una fila por dosis (por ejemplo: Prednisona 2 tab a las 8 y 1 tab a las 16). Para titulación usá «Desde día»: 0.6 por 7 días y 1.2 desde el día 7.',
       helpTitle: '¿Cómo cargo las horas?',
       helpHours: 'Horas exactas en formato 24h, separadas por coma:',
       helpFrequency: 'O una frecuencia que se expande sola:',
@@ -152,6 +154,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       dose: 'Dose',
       hours: 'Hours',
       days: 'Days',
+      startDay: 'From day',
       actions: 'Actions',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',
@@ -162,7 +165,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       clear: 'Clear table',
       confirmClear: 'Delete all medications from the table?',
       rowHint:
-        'One row per medication. If the dose changes during the day, use one row per dose (e.g. Prednisone 2 tab at 8 and 1 tab at 16).',
+        'One row per medication. If the dose changes during the day, use one row per dose (e.g. Prednisone 2 tab at 8 and 1 tab at 16). For titration use "From day": 0.6 for 7 days and 1.2 from day 7.',
       helpTitle: 'How do I enter the hours?',
       helpHours: 'Exact hours in 24h format, comma separated:',
       helpFrequency: 'Or a frequency that expands by itself:',
@@ -210,6 +213,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       dose: 'Dose',
       hours: 'Horas',
       days: 'Dias',
+      startDay: 'A partir do dia',
       actions: 'Ações',
       medPlaceholder: 'Salbutamol',
       dosePlaceholder: '2 inh',
@@ -220,7 +224,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       clear: 'Limpar tabela',
       confirmClear: 'Apagar todos os medicamentos da tabela?',
       rowHint:
-        'Uma linha por medicamento. Se a dose muda durante o dia, use uma linha por dose (por exemplo: Prednisona 2 comp às 8 e 1 comp às 16).',
+        'Uma linha por medicamento. Se a dose muda durante o dia, use uma linha por dose (por exemplo: Prednisona 2 comp às 8 e 1 comp às 16). Para titulação use "A partir do dia": 0.6 por 7 dias e 1.2 a partir do dia 7.',
       helpTitle: 'Como preencho as horas?',
       helpHours: 'Horas exatas em formato 24h, separadas por vírgula:',
       helpFrequency: 'Ou uma frequência que se expande sozinha:',

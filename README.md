@@ -23,8 +23,9 @@ localStorage - nothing leaves the device.
 ## How it works
 
 1. Each table row is one medication: name, dose, hours of the day (`6,12,18,0`) or a
-   frequency (`4x`, `cada 6 horas`), and duration in days (empty = "duración no
-   indicada", drawn with the longest known duration as fallback).
+   frequency (`4x`, `cada 6 horas`), duration in days (empty = "duración no
+   indicada", drawn with the longest known duration as fallback) and an optional
+   start day offset for titration phases (0.6 for 7 days, then 1.2 from day 7).
 2. `src/lib/gantt.ts` turns the rows into Mermaid gantt code, grouping each dose hour
    into its time-of-day section (Mañana 6–12, Tarde 12–18, Noche 18–24, Madrugada 0–6).
 3. `src/components/GanttPreview.tsx` renders the diagram with `mermaid.render()` on every

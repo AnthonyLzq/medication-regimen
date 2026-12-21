@@ -13,6 +13,7 @@ const row = (over: Partial<MedicationRow> = {}): MedicationRow => ({
   dose: '2 inh',
   hours: [6, 12, 18, 0],
   durationDays: 14,
+  startDay: 0,
   ...over,
 });
 
@@ -206,5 +207,26 @@ describe('buildGanttCode', () => {
     const code = buildGanttCode([], '2026-12-19');
     expect(code).not.toContain('section');
     expect(code).toContain('dateFormat YYYY-MM-DD HH:mm');
+  });
+
+  it('shifts a row start by its start day offset', () => {
+    const code = buildGanttCode(
+      [
+        row({ id: 'a', name: 'Saxenda', dose: '0.6 mg', hours: [14], durationDays: 7, startDay: 0 }),
+        row({ id: 'b', name: 'Saxenda', dose: '1.2 mg', hours: [14], durationDays: 10, startDay: 7 }),
+      ],
+      '2026-12-19',
+    );
+    const afternoon = sectionLines(code, 'Tarde');
+    expect(afternoon[0]).toContain('2026-12-19 06:00, 7d');
+    expect(afternoon[1]).toContain('2026-12-26 06:00, 10d');
+  });
+
+  it('handles month and year boundaries in the start day offset', () => {
+    const code = buildGanttCode(
+      [row({ name: 'Saxenda', hours: [14], durationDays: 10, startDay: 19 })],
+      '2026-12-19',
+    );
+    expect(sectionLines(code, 'Tarde')[0]).toContain('2027-01-07 06:00, 10d');
   });
 });

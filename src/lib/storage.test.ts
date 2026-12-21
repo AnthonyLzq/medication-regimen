@@ -12,7 +12,14 @@ function fakeStorage(initial: Record<string, string> = {}) {
 
 const state: EditorState = {
   rows: [
-    { id: 'row-1', name: 'Salbutamol', dose: '2 inh', hoursText: '6,12', durationText: '14' },
+    {
+      id: 'row-1',
+      name: 'Salbutamol',
+      dose: '2 inh',
+      hoursText: '6,12',
+      durationText: '14',
+      startDayText: '7',
+    },
   ],
   startDate: '2026-12-21',
 };
@@ -49,5 +56,16 @@ describe('editor storage', () => {
   it('keeps an intentionally empty table', () => {
     const storage = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ rows: [], startDate: '2026-02-02' }) });
     expect(loadEditorState(storage, '2026-01-01')).toEqual({ rows: [], startDate: '2026-02-02' });
+  });
+
+  it('migrates legacy rows saved before the start day column', () => {
+    const legacy = { id: 'row-9', name: 'Saxenda', dose: '0.6', hoursText: '14', durationText: '7' };
+    const storage = fakeStorage({
+      [STORAGE_KEY]: JSON.stringify({ rows: [legacy], startDate: '2026-02-02' }),
+    });
+    expect(loadEditorState(storage, '2026-01-01')).toEqual({
+      rows: [{ ...legacy, startDayText: '' }],
+      startDate: '2026-02-02',
+    });
   });
 });

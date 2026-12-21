@@ -6,6 +6,8 @@ export interface MedicationRow {
   dose: string;
   hours: number[];
   durationDays: number | null;
+  /** Days after the treatment start when this row begins (titration phases). */
+  startDay: number;
 }
 
 interface GanttSection {
@@ -110,6 +112,14 @@ function parseIsoDate(iso: string): Date {
   return new Date(year, month - 1, day);
 }
 
+function addDays(iso: string, days: number): string {
+  const date = parseIsoDate(iso);
+  date.setDate(date.getDate() + days);
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  return `${date.getFullYear()}-${mm}-${dd}`;
+}
+
 function formatTitleDate(iso: string, locale: Locale): string {
   const date = parseIsoDate(iso);
   const weekday = new Intl.DateTimeFormat(WEEKDAY_LOCALE_TAGS[locale], {
@@ -149,7 +159,6 @@ export function buildGanttCode(
     ? Math.max(...knownDurations)
     : FALLBACK_DURATION_DAYS;
 
-  const anchor = `${startDate} 06:00`;
   const usedIds = new Map<string, number>();
 
   const tasksBySection = new Map<SectionKey, string[]>();
@@ -158,6 +167,7 @@ export function buildGanttCode(
     const dose = sanitizeLabel(row.dose);
     const label = [name, dose].filter(Boolean).join(' ');
     const duration = row.durationDays ?? fallbackDuration;
+    const anchor = `${addDays(startDate, row.startDay ?? 0)} 06:00`;
     for (const hour of [...new Set(row.hours)].sort((a, b) => a - b)) {
       const hh = String(hour).padStart(2, '0');
       const baseId = `${idPrefix(row.name)}${hh}`;

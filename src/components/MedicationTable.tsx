@@ -29,6 +29,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
               <th>{t.table.dose}</th>
               <th>{t.table.hours}</th>
               <th>{t.table.days}</th>
+              <th>{t.table.startDay}</th>
               <th aria-label={t.table.actions} />
             </tr>
           </thead>
@@ -79,6 +80,16 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     placeholder={t.table.daysPlaceholder}
                     aria-label={t.table.days}
                     onChange={(event) => update(row.id, { durationText: event.target.value })}
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min={0}
+                    value={row.startDayText}
+                    placeholder="0"
+                    aria-label={t.table.startDay}
+                    onChange={(event) => update(row.id, { startDayText: event.target.value })}
                   />
                 </td>
                 <td>

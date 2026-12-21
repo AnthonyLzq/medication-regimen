@@ -7,6 +7,7 @@ export interface RowDraft {
   dose: string;
   hoursText: string;
   durationText: string;
+  startDayText: string;
 }
 
 let counter = 0;
@@ -19,6 +20,7 @@ export function createDraft(over: Partial<RowDraft> = {}): RowDraft {
     dose: '',
     hoursText: '',
     durationText: '',
+    startDayText: '',
     ...over,
   };
 }
@@ -30,6 +32,7 @@ export function isHoursTextInvalid(hoursText: string): boolean {
 export function toMedicationRows(drafts: RowDraft[]): MedicationRow[] {
   return drafts.map((draft) => {
     const duration = Number(draft.durationText);
+    const startDay = Number(draft.startDayText);
     return {
       id: draft.id,
       name: draft.name.trim(),
@@ -39,6 +42,10 @@ export function toMedicationRows(drafts: RowDraft[]): MedicationRow[] {
         draft.durationText.trim() !== '' && Number.isFinite(duration) && duration > 0
           ? duration
           : null,
+      startDay:
+        draft.startDayText.trim() !== '' && Number.isFinite(startDay) && startDay > 0
+          ? Math.floor(startDay)
+          : 0,
     };
   });
 }

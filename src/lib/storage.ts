@@ -18,7 +18,8 @@ function isRowDraft(value: unknown): value is RowDraft {
     typeof row.name === 'string' &&
     typeof row.dose === 'string' &&
     typeof row.hoursText === 'string' &&
-    typeof row.durationText === 'string'
+    typeof row.durationText === 'string' &&
+    (row.startDayText === undefined || typeof row.startDayText === 'string')
   );
 }
 
@@ -37,7 +38,10 @@ export function loadEditorState(
     const record = parsed as Record<string, unknown>;
     if (!Array.isArray(record.rows)) return null;
     return {
-      rows: record.rows.filter(isRowDraft),
+      rows: record.rows.filter(isRowDraft).map((row) => ({
+        ...row,
+        startDayText: row.startDayText ?? '',
+      })),
       startDate:
         typeof record.startDate === 'string' && ISO_DATE.test(record.startDate)
           ? record.startDate
