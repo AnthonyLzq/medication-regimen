@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { downloadBlob, svgToPngBlob } from '../lib/export-png';
 import type { Messages } from '../lib/i18n';
 
@@ -11,6 +11,9 @@ interface Props {
 let renderSeq = 0;
 let renderChain: Promise<void> = Promise.resolve();
 
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 4;
+
 export default function GanttPreview({ code, startDate, t }: Props) {
   const [svg, setSvg] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -18,6 +21,8 @@ export default function GanttPreview({ code, startDate, t }: Props) {
   const [copied, setCopied] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const latestSvg = useRef('');
 
   useEffect(() => {
@@ -53,6 +58,25 @@ export default function GanttPreview({ code, startDate, t }: Props) {
     };
   }, [code]);
 
+  const viewBoxWidth = useMemo(() => {
+    const match = svg.match(/viewBox="[\d.]+ [\d.]+ ([\d.]+)/);
+    return match ? Number(match[1]) : 1400;
+  }, [svg]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [fullscreen]);
+
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(code);
@@ -77,6 +101,11 @@ export default function GanttPreview({ code, startDate, t }: Props) {
     }
   };
 
+  const changeZoom = (delta: number) =>
+    setZoom((current) =>
+      Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +(current + delta).toFixed(1))),
+    );
+
   return (
     <div className="preview-card">
       <div className="preview-toolbar">
@@ -88,6 +117,9 @@ export default function GanttPreview({ code, startDate, t }: Props) {
         </button>
         <button type="button" onClick={() => setShowCode((value) => !value)}>
           {showCode ? t.preview.hideCode : t.preview.showCode}
+        </button>
+        <button type="button" onClick={() => setFullscreen(true)} disabled={!svg}>
+          {t.preview.fullscreen}
         </button>
       </div>
 
@@ -111,6 +143,37 @@ export default function GanttPreview({ code, startDate, t }: Props) {
       </div>
 
       {showCode && <pre className="code-block">{code}</pre>}
+
+      {fullscreen && (
+        <div className="gantt-overlay" role="dialog" aria-modal="true" aria-label={t.preview.fullscreen}>
+          <div className="gantt-overlay-toolbar">
+            <button type="button" onClick={() => changeZoom(-0.5)} aria-label={t.preview.zoomOut}>
+              −
+            </button>
+            <span className="zoom-level">{Math.round(zoom * 100)}%</span>
+            <button type="button" onClick={() => changeZoom(0.5)} aria-label={t.preview.zoomIn}>
+              +
+            </button>
+            <button type="button" onClick={() => setZoom(1)}>
+              100%
+            </button>
+            <button
+              type="button"
+              className="overlay-close"
+              onClick={() => setFullscreen(false)}
+              aria-label={t.preview.close}
+            >
+              ✕
+            </button>
+          </div>
+          <div className="gantt-overlay-body">
+            <div
+              style={{ width: `${viewBoxWidth * zoom}px` }}
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

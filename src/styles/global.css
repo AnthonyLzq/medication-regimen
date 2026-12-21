@@ -526,3 +526,153 @@ body {
   overflow-x: auto;
   white-space: pre;
 }
+
+.gantt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.gantt-overlay-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gantt-overlay-toolbar button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 40px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.gantt-overlay-toolbar button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.zoom-level {
+  font-weight: 600;
+  font-size: 13.5px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.overlay-close {
+  margin-left: auto;
+}
+
+.gantt-overlay-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gantt-overlay-body svg {
+  width: 100%;
+  max-width: none !important;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 16px 12px 32px;
+  }
+
+  .app-header h1 {
+    font-size: 21px;
+  }
+
+  .med-table thead {
+    display: none;
+  }
+
+  .med-table,
+  .med-table tbody,
+  .med-table tr,
+  .med-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .med-table tr {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 34px 12px 10px;
+    margin-bottom: 10px;
+  }
+
+  .med-table td {
+    border: none;
+    padding: 3px 0;
+  }
+
+  .med-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 0 2px 2px;
+  }
+
+  .med-table td input:not([type='checkbox']) {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 8px;
+    width: 100%;
+  }
+
+  .med-table .night-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .med-table .night-cell::before {
+    padding-bottom: 0;
+  }
+
+  .med-table .night-cell input {
+    margin-top: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .med-table .actions-cell {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: auto;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .regimen-name {
+    flex-basis: 100%;
+  }
+
+  .preview-toolbar button {
+    flex: 1 1 auto;
+  }
+}

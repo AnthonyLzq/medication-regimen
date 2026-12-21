@@ -37,7 +37,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.id}>
-                <td>
+                <td data-label={t.table.med}>
                   <input
                     type="text"
                     value={row.name}
@@ -46,7 +46,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     onChange={(event) => update(row.id, { name: event.target.value })}
                   />
                 </td>
-                <td>
+                <td data-label={t.table.dose}>
                   <input
                     type="text"
                     value={row.dose}
@@ -55,7 +55,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     onChange={(event) => update(row.id, { dose: event.target.value })}
                   />
                 </td>
-                <td>
+                <td data-label={t.table.hours}>
                   <input
                     type="text"
                     value={row.hoursText}
@@ -80,7 +80,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     );
                   })()}
                 </td>
-                <td>
+                <td data-label={t.table.days}>
                   <input
                     type="number"
                     min={1}
@@ -90,7 +90,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     onChange={(event) => update(row.id, { durationText: event.target.value })}
                   />
                 </td>
-                <td>
+                <td data-label={t.table.startDay}>
                   <input
                     type="number"
                     min={0}
@@ -100,7 +100,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     onChange={(event) => update(row.id, { startDayText: event.target.value })}
                   />
                 </td>
-                <td className="night-cell">
+                <td className="night-cell" data-label={t.table.madrugada}>
                   <input
                     type="checkbox"
                     checked={row.allowNight}
@@ -109,7 +109,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
                     onChange={(event) => update(row.id, { allowNight: event.target.checked })}
                   />
                 </td>
-                <td>
+                <td className="actions-cell">
                   <button
                     type="button"
                     className="icon-button"

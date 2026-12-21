@@ -77,6 +77,10 @@ export interface Messages {
     renderError: string;
     empty: string;
     copyError: string;
+    fullscreen: string;
+    close: string;
+    zoomIn: string;
+    zoomOut: string;
   };
   regimen: {
     label: string;
@@ -146,6 +150,10 @@ export const MESSAGES: Record<Locale, Messages> = {
       renderError: 'Mermaid no pudo renderizar:',
       empty: 'Agregá un medicamento para ver el gantt.',
       copyError: 'No se pudo copiar al portapapeles',
+      fullscreen: 'Pantalla completa',
+      close: 'Cerrar',
+      zoomIn: 'Acercar',
+      zoomOut: 'Alejar',
     },
     regimen: {
       label: 'Régimen guardado',
@@ -224,6 +232,10 @@ export const MESSAGES: Record<Locale, Messages> = {
       renderError: 'Mermaid could not render:',
       empty: 'Add a medication to see the gantt.',
       copyError: 'Could not copy to the clipboard',
+      fullscreen: 'Fullscreen',
+      close: 'Close',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
     },
     regimen: {
       label: 'Saved regimen',
@@ -302,6 +314,10 @@ export const MESSAGES: Record<Locale, Messages> = {
       renderError: 'O Mermaid não conseguiu renderizar:',
       empty: 'Adicione um medicamento para ver o gantt.',
       copyError: 'Não foi possível copiar para a área de transferência',
+      fullscreen: 'Tela cheia',
+      close: 'Fechar',
+      zoomIn: 'Aproximar',
+      zoomOut: 'Afastar',
     },
     regimen: {
       label: 'Regime salvo',
