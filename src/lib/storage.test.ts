@@ -80,7 +80,7 @@ describe('regimen collection storage', () => {
     const result = loadCollection(storage, '2026-01-01', 'Régimen 1');
     expect(result?.regimens).toHaveLength(1);
     expect(result?.regimens[0].rows).toEqual([
-      { ...legacyRow, startDayText: '', allowNight: true },
+      { ...legacyRow, startDayText: '', allowNight: false },
     ]);
   });
 

@@ -55,7 +55,7 @@ function normalizeRows(value: unknown): RowDraft[] | null {
       const normalized: RowDraft = {
         ...row,
         startDayText: row.startDayText ?? '',
-        allowNight: row.allowNight ?? true,
+        allowNight: row.allowNight ?? false,
       };
       if (seen.has(normalized.id)) {
         normalized.id = `${normalized.id}-dup-${index}`;

@@ -22,7 +22,7 @@ export function createDraft(over: Partial<RowDraft> = {}): RowDraft {
     hoursText: '',
     durationText: '',
     startDayText: '',
-    allowNight: true,
+    allowNight: false,
     ...over,
   };
 }

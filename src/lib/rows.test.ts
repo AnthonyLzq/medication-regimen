@@ -18,8 +18,14 @@ describe('createDraft', () => {
 
 describe('toMedicationRows madrugada', () => {
   it('keeps overnight hours when allowed', () => {
-    const draft = createDraft({ name: 'Ipratropio', hoursText: '0,6,14' });
+    const draft = createDraft({ name: 'Ipratropio', hoursText: '0,6,14', allowNight: true });
     expect(toMedicationRows([draft])[0].hours).toEqual([0, 6, 14]);
+  });
+
+  it('excludes overnight hours by default', () => {
+    const draft = createDraft({ name: 'Ipratropio', hoursText: '0,6,14' });
+    expect(draft.allowNight).toBe(false);
+    expect(toMedicationRows([draft])[0].hours).toEqual([6, 14]);
   });
 
   it('drops 00-05h hours when not allowed', () => {
