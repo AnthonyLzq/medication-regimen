@@ -79,7 +79,11 @@ describe('importMermaidGantt', () => {
     const code = buildGanttCode(toMedicationRows(drafts), '2026-12-19', 'es');
     const regimen = importOk(code);
     const normalize = (rows: typeof drafts) =>
-      rows.map(({ id, hoursText, ...rest }) => ({ ...rest, hours: parseSchedule(hoursText) }));
+      rows.map(({ id, hoursText, allowNight, ...rest }) => ({
+        ...rest,
+        allowNight,
+        hours: parseSchedule(hoursText).filter((hour) => allowNight || hour >= 6),
+      }));
     expect(regimen.startDate).toBe('2026-12-19');
     expect(normalize(regimen.rows)).toEqual(normalize(drafts));
   });
