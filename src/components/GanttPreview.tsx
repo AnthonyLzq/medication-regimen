@@ -33,7 +33,7 @@ export default function GanttPreview({ code, startDate, t }: Props) {
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: 'strict',
-            gantt: { useWidth: 1400, useMaxWidth: false, fontSize: 11 },
+            gantt: { useWidth: 1400, fontSize: 11 },
           });
           const result = await mermaid.render(id, code);
           if (cancelled) return;
