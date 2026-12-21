@@ -76,6 +76,23 @@ export interface Messages {
     empty: string;
     copyError: string;
   };
+  regimen: {
+    label: string;
+    name: string;
+    add: string;
+    remove: string;
+    confirmRemove: string;
+    defaultName: (n: number) => string;
+    importedName: (n: number) => string;
+  };
+  import: {
+    title: string;
+    placeholder: string;
+    button: string;
+    error: string;
+    hint: string;
+    file: string;
+  };
   gantt: GanttMessages;
 }
 
@@ -125,6 +142,23 @@ export const MESSAGES: Record<Locale, Messages> = {
       renderError: 'Mermaid no pudo renderizar:',
       empty: 'Agregá un medicamento para ver el gantt.',
       copyError: 'No se pudo copiar al portapapeles',
+    },
+    regimen: {
+      label: 'Régimen guardado',
+      name: 'Nombre del régimen',
+      add: 'Nuevo',
+      remove: 'Borrar',
+      confirmRemove: '¿Borrar este régimen?',
+      defaultName: (n) => `Régimen ${n}`,
+      importedName: (n) => `Importado ${n}`,
+    },
+    import: {
+      title: 'Importar Mermaid',
+      placeholder: 'Pegá el código gantt de Mermaid…',
+      button: 'Cargar como régimen nuevo',
+      error: 'No se pudo interpretar el Mermaid: revisá que tenga tareas con fecha y duración.',
+      hint: 'Se crea un régimen nuevo; el actual no se toca.',
+      file: 'o subí un archivo (.mmd, .md, .txt)',
     },
     gantt: {
       titlePrefix: 'Tratamiento desde',
@@ -185,6 +219,23 @@ export const MESSAGES: Record<Locale, Messages> = {
       empty: 'Add a medication to see the gantt.',
       copyError: 'Could not copy to the clipboard',
     },
+    regimen: {
+      label: 'Saved regimen',
+      name: 'Regimen name',
+      add: 'New',
+      remove: 'Delete',
+      confirmRemove: 'Delete this regimen?',
+      defaultName: (n) => `Regimen ${n}`,
+      importedName: (n) => `Imported ${n}`,
+    },
+    import: {
+      title: 'Import Mermaid',
+      placeholder: 'Paste the Mermaid gantt code…',
+      button: 'Load as new regimen',
+      error: 'Could not parse the Mermaid: check that it has tasks with dates and durations.',
+      hint: 'It creates a new regimen; the current one is kept.',
+      file: 'or upload a file (.mmd, .md, .txt)',
+    },
     gantt: {
       titlePrefix: 'Treatment starting',
       titleSummary: 'Morning 6-12h, Afternoon 12-18h, Evening 18-24h',
@@ -243,6 +294,23 @@ export const MESSAGES: Record<Locale, Messages> = {
       renderError: 'O Mermaid não conseguiu renderizar:',
       empty: 'Adicione um medicamento para ver o gantt.',
       copyError: 'Não foi possível copiar para a área de transferência',
+    },
+    regimen: {
+      label: 'Regime salvo',
+      name: 'Nome do regime',
+      add: 'Novo',
+      remove: 'Apagar',
+      confirmRemove: 'Apagar este regime?',
+      defaultName: (n) => `Regime ${n}`,
+      importedName: (n) => `Importado ${n}`,
+    },
+    import: {
+      title: 'Importar Mermaid',
+      placeholder: 'Cole o código gantt do Mermaid…',
+      button: 'Carregar como novo regime',
+      error: 'Não foi possível interpretar o Mermaid: verifique se tem tarefas com data e duração.',
+      hint: 'Cria um novo regime; o atual é mantido.',
+      file: 'ou envie um arquivo (.mmd, .md, .txt)',
     },
     gantt: {
       titlePrefix: 'Tratamento desde',

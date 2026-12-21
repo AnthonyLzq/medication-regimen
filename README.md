@@ -32,9 +32,15 @@ localStorage - nothing leaves the device.
    (debounced) change.
 4. "Descargar PNG (Full HD)" rasterizes the SVG through a canvas at ≥1920 px wide;
    "Copiar código" gives you the raw Mermaid.
-5. `src/lib/storage.ts` persists `{ rows, startDate }` in localStorage (validated on
-   load, malformed rows dropped); "Limpiar tabla" clears it after confirmation. The
+5. `src/lib/storage.ts` keeps a collection of named regimens in localStorage
+   (validated on load, malformed rows dropped, legacy single-editor state migrated);
+   the regimen bar selects, renames, creates and deletes them, and every edit
+   autosaves into the active one. "Limpiar tabla" clears it after confirmation. The
    sample rows seeded on a first visit follow the active locale.
+6. "Importar Mermaid" parses a gantt (pasted or uploaded as `.mmd`/`.md`/`.txt`)
+   back into rows - grouped by medication, with start-day offsets and durations
+   from the task metadata - and loads it as a new regimen, never overwriting the
+   current one.
 
 ## Layout
 

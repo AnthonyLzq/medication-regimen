@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { loadEditorState, saveEditorState, STORAGE_KEY, type EditorState } from './storage';
+import type { RowDraft } from './rows';
+import {
+  loadCollection,
+  saveCollection,
+  STORAGE_KEY,
+  REGIMENS_KEY,
+  type RegimenCollection,
+} from './storage';
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -10,62 +17,74 @@ function fakeStorage(initial: Record<string, string> = {}) {
   };
 }
 
-const state: EditorState = {
-  rows: [
-    {
-      id: 'row-1',
-      name: 'Salbutamol',
-      dose: '2 inh',
-      hoursText: '6,12',
-      durationText: '14',
-      startDayText: '7',
-    },
+const rows: RowDraft[] = [
+  {
+    id: 'row-1',
+    name: 'Salbutamol',
+    dose: '2 inh',
+    hoursText: '6,12',
+    durationText: '14',
+    startDayText: '',
+  },
+];
+
+const collection: RegimenCollection = {
+  activeId: 'reg-1',
+  regimens: [
+    { id: 'reg-1', name: 'Respiratorio', updatedAt: 1, rows, startDate: '2026-12-21' },
+    { id: 'reg-2', name: 'Saxenda', updatedAt: 2, rows: [], startDate: '2026-12-01' },
   ],
-  startDate: '2026-12-21',
 };
 
-describe('editor storage', () => {
-  it('round-trips the editor state', () => {
+describe('regimen collection storage', () => {
+  it('round-trips the collection', () => {
     const storage = fakeStorage();
-    saveEditorState(storage, state);
-    expect(storage.dump()[STORAGE_KEY]).toBe(JSON.stringify(state));
-    expect(loadEditorState(storage, '2026-01-01')).toEqual(state);
+    saveCollection(storage, collection);
+    expect(storage.dump()[REGIMENS_KEY]).toBe(JSON.stringify(collection));
+    expect(loadCollection(storage, '2026-01-01', 'Régimen 1')).toEqual(collection);
   });
 
   it('returns null for empty storage', () => {
-    expect(loadEditorState(fakeStorage(), '2026-01-01')).toBeNull();
+    expect(loadCollection(fakeStorage(), '2026-01-01', 'Régimen 1')).toBeNull();
   });
 
   it('returns null for corrupted JSON', () => {
-    expect(loadEditorState(fakeStorage({ [STORAGE_KEY]: '{nope' }), '2026-01-01')).toBeNull();
+    expect(loadCollection(fakeStorage({ [REGIMENS_KEY]: '{nope' }), '2026-01-01', 'Régimen 1')).toBeNull();
   });
 
-  it('drops malformed rows and falls back for an invalid start date', () => {
+  it('migrates the legacy single editor state', () => {
+    const legacy = JSON.stringify({ rows, startDate: '2026-12-21' });
+    const result = loadCollection(fakeStorage({ [STORAGE_KEY]: legacy }), '2026-01-01', 'Mi régimen');
+    expect(result?.regimens).toHaveLength(1);
+    expect(result?.regimens[0]).toMatchObject({
+      name: 'Mi régimen',
+      rows,
+      startDate: '2026-12-21',
+    });
+    expect(result?.activeId).toBe(result?.regimens[0].id);
+  });
+
+  it('drops invalid regimens and normalizes legacy rows', () => {
+    const legacyRow = { id: 'r', name: 'X', dose: '', hoursText: '6', durationText: '2' };
     const storage = fakeStorage({
-      [STORAGE_KEY]: JSON.stringify({
-        rows: [state.rows[0], { id: 1, name: 'x' }, 'garbage'],
-        startDate: '21/12/2026',
+      [REGIMENS_KEY]: JSON.stringify({
+        activeId: 'reg-ok',
+        regimens: [
+          { id: 'reg-ok', name: 'OK', updatedAt: 1, rows: [legacyRow, 'garbage'], startDate: '2026-12-21' },
+          { id: 42, name: 'bad' },
+          'garbage',
+        ],
       }),
     });
-    expect(loadEditorState(storage, '2026-01-01')).toEqual({
-      rows: [state.rows[0]],
-      startDate: '2026-01-01',
-    });
+    const result = loadCollection(storage, '2026-01-01', 'Régimen 1');
+    expect(result?.regimens).toHaveLength(1);
+    expect(result?.regimens[0].rows).toEqual([{ ...legacyRow, startDayText: '' }]);
   });
 
-  it('keeps an intentionally empty table', () => {
-    const storage = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ rows: [], startDate: '2026-02-02' }) });
-    expect(loadEditorState(storage, '2026-01-01')).toEqual({ rows: [], startDate: '2026-02-02' });
-  });
-
-  it('migrates legacy rows saved before the start day column', () => {
-    const legacy = { id: 'row-9', name: 'Saxenda', dose: '0.6', hoursText: '14', durationText: '7' };
+  it('repairs a missing active id', () => {
     const storage = fakeStorage({
-      [STORAGE_KEY]: JSON.stringify({ rows: [legacy], startDate: '2026-02-02' }),
+      [REGIMENS_KEY]: JSON.stringify({ activeId: 'gone', regimens: collection.regimens }),
     });
-    expect(loadEditorState(storage, '2026-01-01')).toEqual({
-      rows: [{ ...legacy, startDayText: '' }],
-      startDate: '2026-02-02',
-    });
+    expect(loadCollection(storage, '2026-01-01', 'Régimen 1')?.activeId).toBe('reg-1');
   });
 });

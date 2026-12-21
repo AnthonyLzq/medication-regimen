@@ -20,7 +20,7 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
   const remove = (id: string) => onChange(rows.filter((row) => row.id !== id));
 
   return (
-    <div className="table-card">
+    <>
       <div className="table-scroll">
         <table className="med-table">
           <thead>
@@ -154,6 +154,6 @@ export default function MedicationTable({ rows, onChange, t }: Props) {
           <li>{t.table.helpNoDuration}</li>
         </ul>
       </details>
-    </div>
+    </>
   );
 }
