@@ -151,9 +151,12 @@ export default function App({ locale: initialLocale }: Props) {
   return (
     <main className="app">
       <header className="app-header">
-        <div>
-          <h1>{t.app.title}</h1>
-          <p className="subtitle">{t.app.subtitle}</p>
+        <div className="app-title">
+          <img src="/favicon.svg" alt="" width={36} height={36} />
+          <div>
+            <h1>{t.app.title}</h1>
+            <p className="subtitle">{t.app.subtitle}</p>
+          </div>
         </div>
         <div className="header-fields">
           <label className="header-field">
